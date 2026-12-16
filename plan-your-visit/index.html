@@ -3,6 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1523711302943588');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1523711302943588&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 <title>Plan your visit | City Reach Church</title>
 <meta name="description" content="Tell City Reach Church which Sunday you&#x27;re coming and claim your visit. Sundays at 8:15, 10:00 and 11:45 AM in Cedar Park.">
 <meta name="robots" content="noindex">
@@ -203,6 +220,15 @@ html:root{--brand-primary:#D02028}
       var wrap=frames[i].closest('.cr-formwrap'),note=wrap.querySelector('.cr-thanks');
       if(!note)return;
       done=true;
+      // Form success posts ["set-sticky-contacts","embedded_iframe_<id>",<id>,...]
+      // from the submit handler only. Require that pair so the "_ud" contact
+      // payload and iframe height messages cannot fire Lead, and only once.
+      if(window.fbq && String(d[1])==='embedded_iframe_'+d[2]){
+        var host='';
+        try{host=new URL(e.origin).hostname;}catch(err){}
+        var trusted=host==='leadconnectorhq.com'||host.endsWith('.leadconnectorhq.com')||host==='msgsndr.com'||host.endsWith('.msgsndr.com');
+        if(trusted)fbq('track','Lead',{content_name:frames[i].getAttribute('data-form-name')||'Form'});
+      }
       wrap.classList.add('is-sent');
       note.hidden=false;
       var band=wrap.closest('.cr-formband')||wrap;
